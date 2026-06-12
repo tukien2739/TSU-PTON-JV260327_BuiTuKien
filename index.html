@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Quản lý công việc</h1>
+        <form id="taskForm" onsubmit="saveTask(event)">
+            <div class="form-row">
+                <label for="name">Tên công việc</label>
+                <br>
+                <input type="text" name="name" id="name">
+                <div id="nameError" class="error">                  
+                </div>
+
+            </div>
+            <label for="assignee">Người thực hiện</label>
+            <br>
+            <input type="text" id="assignee">
+            <div id="assigneeError" class="error"></div>
+            </div>
+
+            <div>
+                <label for="deadline">Deadline</label>
+                <br>
+                <input type="date" id="deadline">
+                <div id="deadlineError" class="error"></div>
+            </div>
+
+            <div>
+                <label for="status">Trạng thái</label>
+                <br>
+                <select id="status">
+                    <option value="Chờ làm">Chờ làm</option>
+                    <option value="Đang làm">Đang làm</option>
+                    <option value="Hoàn thành">Hoàn thành</option>
+                </select>
+            </div>
+
+            <button type="submit" id="submitBtn">Lưu công việc</button>
+        </form>
+
+        <div>
+            <label for="searchInput">Tìm kiếm</label>
+            <input type="text" id="searchInput" placeholder="Tên công việc hoặc Người thực hiện ">
+            <button type="button" onclick="searchTask()">Search</button>
+        </div>
+        <button type="button" onclick="sortTask()">Sắp xếp theo tên(A-Z)</button>
+    </div>
+    <table border="1">
+        <thead>
+            <tr>
+             <th>Mã công việc</th>
+             <th>Tên công việc</th>
+             <th>Người thực hiện</th>
+             <th>Deadline</th>
+             <th>Trạng thái</th>
+             <th>Hành động</th>
+        </tr>
+        </thead>
+        <tbody id="taskTableBody">
+            <!-- <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td>
+                    <button></button>
+                    <button></button>
+                </td>
+            </tr> -->
+
+        </tbody>
+    </table>
+    
+    <script src="./main.js"></script>
+</body>
+</html>
